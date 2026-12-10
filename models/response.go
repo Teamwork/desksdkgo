@@ -39,6 +39,19 @@ type IncludedData struct {
 	Tickettypes      []TicketType        `json:"tickettypes"`
 	Timelogs         []TimeLog           `json:"timelogs"`
 	Users            []User              `json:"users"`
+	Addresses        []Address           `json:"addresses,omitempty"`
+	CustomFields     []CustomField       `json:"customfields,omitempty"`
+	Files            []File              `json:"files,omitempty"`
+	HappinessRatings []HappinessRating   `json:"happinessratings,omitempty"`
+	HelpDocTemplates []HelpDocTemplate   `json:"helpdoctemplates,omitempty"`
+	InboxAliases     []InboxAlias        `json:"inboxaliases,omitempty"`
+	InboxCnames      []InboxCnameRecord  `json:"inboxcnames,omitempty"`
+	InboxEmailRefs   []InboxEmailRef     `json:"inboxemailrefs,omitempty"`
+	Phones           []Phone             `json:"phones,omitempty"`
+	PinnedNotes      []PinnedNote        `json:"pinnednotes,omitempty"`
+	SLAs             []SLA               `json:"slas,omitempty"`
+	SocialLinks      []SocialLink        `json:"sociallinks,omitempty"`
+	TicketPriorities []TicketPriority    `json:"ticketpriorities,omitempty"`
 }
 
 // Common meta structure

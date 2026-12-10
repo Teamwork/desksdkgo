@@ -54,6 +54,11 @@ type Inbox struct {
 	UseTeamworkMailServer         *bool        `json:"useTeamworkMailServer,omitempty"`
 	UsingOfficeHours              *bool        `json:"usingOfficeHours,omitempty"`
 	Verified                      *bool        `json:"verified,omitempty"`
+	AutoReplyFromUserID           *int         `json:"autoReplyFromUserId,omitempty"`
+	DefaultTeamAgent              *EntityRef   `json:"defaultTeamAgent,omitempty"`
+	ShowTrends                    *bool        `json:"showTrends,omitempty"`
+	SyncForceImport               *bool        `json:"syncForceImport,omitempty"`
+	TimeloggingProjectID          *int         `json:"timeloggingProjectId,omitempty"`
 }
 
 type InboxesResponse struct {
@@ -85,6 +90,37 @@ type Trigger struct {
 	Meta struct {
 		DisplayOrder *int `json:"displayOrder,omitempty"`
 	} `json:"meta"`
+}
+
+// InboxAlias is an additional address an inbox receives email on.
+type InboxAlias struct {
+	BaseEntity
+	Address      *string `json:"address,omitempty"`
+	UseAsDefault *bool   `json:"useAsDefault,omitempty"`
+}
+
+// InboxEmailRef is an address recorded against an inbox, with the header
+// field it was seen in.
+type InboxEmailRef struct {
+	BaseEntity
+	Email *string `json:"email,omitempty"`
+	Field *string `json:"field,omitempty"`
+}
+
+// InboxCnameRecord is a custom sending domain of an inbox and the state of
+// its DNS verification, as sideloaded under included.inboxcnames. InboxCname
+// is the reference to one that an inbox carries.
+type InboxCnameRecord struct {
+	BaseEntity
+	Domain               *string `json:"domain,omitempty"`
+	SPFValid             *bool   `json:"spfValid,omitempty"`
+	HostValid            *bool   `json:"hostValid,omitempty"`
+	DKIMValid            *bool   `json:"dkimValid,omitempty"`
+	CnameSPF             *bool   `json:"cnameSPF,omitempty"`
+	CnameDKIM1           *bool   `json:"cnameDKIM1,omitempty"`
+	CnameDKIM2           *bool   `json:"cnameDKIM2,omitempty"`
+	UsingAltVerification *bool   `json:"usingAltVerification,omitempty"`
+	UsingNewVerification *bool   `json:"usingNewVerification,omitempty"`
 }
 
 type InboxCname struct {

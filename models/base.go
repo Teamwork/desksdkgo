@@ -20,6 +20,8 @@ type BaseEntity struct {
 	CreatedBy *UserRef   `json:"createdBy,omitempty"`
 	UpdatedBy *UserRef   `json:"updatedBy,omitempty"`
 	State     *State     `json:"state,omitempty"`
+	DeletedAt *time.Time `json:"deletedAt,omitempty"`
+	DeletedBy *UserRef   `json:"deletedBy,omitempty"`
 }
 
 type UserRef struct {

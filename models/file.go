@@ -28,6 +28,17 @@ type File struct {
 
 	// Type is always 'attachment'
 	Type *FileType `json:"type,omitempty"`
+
+	// The API also returns s3Path and proxyKey. They are left out on purpose:
+	// the first is the internal storage location, and the second is a signed key
+	// that grants access to the file, which a model should never pass around.
+	Size        *int       `json:"size,omitempty"`
+	DownloadURL *string    `json:"downloadURL,omitempty"`
+	PixelHeight *int       `json:"pixelHeight,omitempty"`
+	PixelWidth  *int       `json:"pixelWidth,omitempty"`
+	Customer    *EntityRef `json:"customer,omitempty"`
+	Ticket      *EntityRef `json:"ticket,omitempty"`
+	ScanResults *string    `json:"scanResults,omitempty"`
 }
 
 type FilesResponse struct {

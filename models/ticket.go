@@ -36,6 +36,38 @@ type Ticket struct {
 	Tasks                 []Task      `json:"tasks,omitempty"`
 	Timelogs              []EntityRef `json:"timelogs,omitempty"`
 	Type                  *EntityRef  `json:"type,omitempty"`
+
+	// The attributes below are returned by the ticket endpoints alongside the
+	// ones above. Relationships name the related record by ID and type; the
+	// record itself is sideloaded under included when the request names it.
+	ArchivedAt               *time.Time  `json:"archivedAt,omitempty"`
+	BusinessHours            *EntityRef  `json:"businesshours,omitempty"`
+	Children                 []EntityRef `json:"children,omitempty"`
+	Company                  *EntityRef  `json:"company,omitempty"`
+	CompanyCustomers         []EntityRef `json:"companycustomers,omitempty"`
+	CustomFields             []EntityRef `json:"customfields,omitempty"`
+	Followers                []EntityRef `json:"followers,omitempty"`
+	HappinessRating          *EntityRef  `json:"happinessRating,omitempty"`
+	InaccessibleChildTickets *bool       `json:"inaccessibleChildTickets,omitempty"`
+	InstallationID           *int        `json:"installationid,omitempty"`
+	MergedTickets            []EntityRef `json:"mergedTickets,omitempty"`
+	Parent                   *EntityRef  `json:"parent,omitempty"`
+	PinnedNotes              []EntityRef `json:"pinnednotes,omitempty"`
+	Project                  *EntityRef  `json:"project,omitempty"`
+	Review                   *EntityRef  `json:"review,omitempty"`
+	ReviewComments           []EntityRef `json:"reviewcomments,omitempty"`
+	ScheduledEmail           *EntityRef  `json:"scheduledEmail,omitempty"`
+	SharedWith               []EntityRef `json:"sharedWith,omitempty"`
+	SimilarityScore          *float64    `json:"similarity_score,omitempty"`
+	SLA                      *EntityRef  `json:"sla,omitempty"`
+	SLABreachedAt            *time.Time  `json:"slaBreachedAt,omitempty"`
+	SLATickets               []EntityRef `json:"slatickets,omitempty"`
+	SolvedBy                 *EntityRef  `json:"solvedBy,omitempty"`
+	Summary                  *string     `json:"summary,omitempty"`
+	ThreadEmailRefs          []EntityRef `json:"threademailrefs,omitempty"`
+	Trend                    *EntityRef  `json:"trend,omitempty"`
+	TrendRationale           *string     `json:"trendRationale,omitempty"`
+	Trigger                  *EntityRef  `json:"trigger,omitempty"`
 }
 
 // Response types for tickets
