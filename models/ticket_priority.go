@@ -6,6 +6,7 @@ type TicketPriority struct {
 	Name         *string `json:"name,omitempty"`
 	Color        *string `json:"color,omitempty"`
 	DisplayOrder *int    `json:"displayOrder,omitempty"`
+	TicketCount  *int    `json:"ticketCount,omitempty"`
 }
 
 type TicketPrioritiesResponse struct {

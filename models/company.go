@@ -9,6 +9,24 @@ type Phone struct {
 	Extension   *string `json:"extension,omitempty"`
 }
 
+// Address is a company's postal address.
+type Address struct {
+	BaseEntity
+	FirstLine  *string `json:"firstLine,omitempty"`
+	SecondLine *string `json:"secondLine,omitempty"`
+	City       *string `json:"city,omitempty"`
+	State      *string `json:"state,omitempty"`
+	PostalCode *string `json:"postalCode,omitempty"`
+	Country    *string `json:"country,omitempty"`
+}
+
+// SocialLink is a company's handle on a social network.
+type SocialLink struct {
+	BaseEntity
+	Source *string `json:"source,omitempty"`
+	Handle *string `json:"handle,omitempty"`
+}
+
 // Domain represents a domain associated with a company
 type Domain struct {
 	BaseEntity
@@ -21,15 +39,25 @@ type Domain struct {
 // Company represents a company in Desk.com
 type Company struct {
 	BaseEntity
-	Name        *string     `json:"name,omitempty"`
-	Description *string     `json:"description,omitempty"`
-	Details     *string     `json:"details,omitempty"`
-	Industry    *string     `json:"industry,omitempty"`
-	Website     *string     `json:"website,omitempty"`
-	Permission  *string     `json:"permission,omitempty"`
-	Kind        *string     `json:"kind,omitempty"`
-	Domains     []EntityRef `json:"domains,omitempty"`
-	Note        *string     `json:"note,omitempty"`
+	Name               *string     `json:"name,omitempty"`
+	Description        *string     `json:"description,omitempty"`
+	Details            *string     `json:"details,omitempty"`
+	Industry           *string     `json:"industry,omitempty"`
+	Website            *string     `json:"website,omitempty"`
+	Permission         *string     `json:"permission,omitempty"`
+	Kind               *string     `json:"kind,omitempty"`
+	Domains            []EntityRef `json:"domains,omitempty"`
+	Note               *string     `json:"note,omitempty"`
+	Email              *string     `json:"email,omitempty"`
+	AvatarPath         *string     `json:"avatarPath,omitempty"`
+	CustomersCount     *int        `json:"customersCount,omitempty"`
+	TicketsCount       *int        `json:"ticketsCount,omitempty"`
+	UnreadTicketsCount *int        `json:"unreadTicketsCount,omitempty"`
+	Address            *EntityRef  `json:"address,omitempty"`
+	Phones             []EntityRef `json:"phones,omitempty"`
+	SocialLinks        []EntityRef `json:"sociallinks,omitempty"`
+	Customers          []EntityRef `json:"customers,omitempty"`
+	ProjectsCompany    *EntityRef  `json:"pmcompany,omitempty"`
 }
 
 // CompaniesResponse represents the response for a list of companies

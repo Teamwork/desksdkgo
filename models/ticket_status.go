@@ -9,6 +9,7 @@ type TicketStatus struct {
 	IsCustom     *bool   `json:"isCustom,omitempty"`
 	Color        *string `json:"color,omitempty"`
 	Icon         *string `json:"icon,omitempty"`
+	TicketCount  *int    `json:"ticketCount,omitempty"`
 }
 
 type TicketStatusesResponse struct {

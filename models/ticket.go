@@ -3,6 +3,14 @@ package models
 import "time"
 
 // Ticket related types
+// Ticket is a Desk ticket as the ticket endpoints return it.
+//
+// Build an update body with only the fields to change. A ticket decoded from a
+// response and sent back to Tickets.Update carries every attribute as it was
+// read, and the update applies them: customfields replaces the ticket's custom
+// field values, and followers adds each listed user who is no longer
+// following. A change made by someone else between the read and the update is
+// undone.
 type Ticket struct {
 	BaseEntity
 	Activities            []EntityRef `json:"activities,omitempty"`
@@ -36,6 +44,38 @@ type Ticket struct {
 	Tasks                 []Task      `json:"tasks,omitempty"`
 	Timelogs              []EntityRef `json:"timelogs,omitempty"`
 	Type                  *EntityRef  `json:"type,omitempty"`
+
+	// The attributes below are returned by the ticket endpoints alongside the
+	// ones above. An EntityRef names the related record by ID and type; the
+	// record itself is sideloaded under included when the request names it.
+	ArchivedAt               *time.Time  `json:"archivedAt,omitempty"`
+	BusinessHour             *EntityRef  `json:"businesshours,omitempty"`
+	Children                 []EntityRef `json:"children,omitempty"`
+	Company                  *EntityRef  `json:"company,omitempty"`
+	CompanyCustomers         []EntityRef `json:"companycustomers,omitempty"`
+	CustomFields             []EntityRef `json:"customfields,omitempty"`
+	Followers                []EntityRef `json:"followers,omitempty"`
+	HappinessRating          *EntityRef  `json:"happinessRating,omitempty"`
+	InaccessibleChildTickets *bool       `json:"inaccessibleChildTickets,omitempty"`
+	InstallationID           *int        `json:"installationid,omitempty"`
+	MergedTickets            []EntityRef `json:"mergedTickets,omitempty"`
+	Parent                   *EntityRef  `json:"parent,omitempty"`
+	PinnedNotes              []EntityRef `json:"pinnednotes,omitempty"`
+	Project                  *EntityRef  `json:"project,omitempty"`
+	Review                   *EntityRef  `json:"review,omitempty"`
+	ReviewComments           []EntityRef `json:"reviewcomments,omitempty"`
+	ScheduledEmail           *EntityRef  `json:"scheduledEmail,omitempty"`
+	SharedWith               []EntityRef `json:"sharedWith,omitempty"`
+	SimilarityScore          *float64    `json:"similarity_score,omitempty"`
+	SLA                      *EntityRef  `json:"sla,omitempty"`
+	SLABreachedAt            *time.Time  `json:"slaBreachedAt,omitempty"`
+	SLATickets               []EntityRef `json:"slatickets,omitempty"`
+	SolvedBy                 *EntityRef  `json:"solvedBy,omitempty"`
+	Summary                  *string     `json:"summary,omitempty"`
+	ThreadEmailRefs          []EntityRef `json:"threademailrefs,omitempty"`
+	Trend                    *EntityRef  `json:"trend,omitempty"`
+	TrendRationale           *string     `json:"trendRationale,omitempty"`
+	Trigger                  *EntityRef  `json:"trigger,omitempty"`
 }
 
 // Response types for tickets
