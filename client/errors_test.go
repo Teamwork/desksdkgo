@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
@@ -85,6 +86,36 @@ func TestHTTPErrorCarriesStatusAndBody(t *testing.T) {
 				t.Errorf("expected message %q, got %q", want, err.Error())
 			}
 		})
+	}
+}
+
+// TestHTTPErrorCarriesHeader checks that a 429 keeps its rate-limit headers,
+// which are the only place the API says how long to wait.
+func TestHTTPErrorCarriesHeader(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("X-Rate-Limit-Limit", "100")
+		w.Header().Set("X-Rate-Limit-Remaining", "0")
+		w.Header().Set("X-Rate-Limit-Reset", "60")
+		w.WriteHeader(http.StatusTooManyRequests)
+		_, _ = w.Write([]byte("Too Many Requests"))
+	}))
+	defer server.Close()
+
+	c := NewClient(server.URL, WithHTTPClient(server.Client()))
+	_, err := c.Tags.List(context.Background(), url.Values{})
+
+	var httpErr *HTTPError
+	if !errors.As(err, &httpErr) {
+		t.Fatalf("expected an *HTTPError, got %T: %v", err, err)
+	}
+	if httpErr.StatusCode != http.StatusTooManyRequests {
+		t.Errorf("expected status 429, got %d", httpErr.StatusCode)
+	}
+	if got := httpErr.Header.Get("X-Rate-Limit-Reset"); got != "60" {
+		t.Errorf("expected X-Rate-Limit-Reset 60, got %q", got)
+	}
+	if strings.Contains(err.Error(), "X-Rate-Limit") {
+		t.Errorf("the message should not repeat headers, got %q", err.Error())
 	}
 }
 
