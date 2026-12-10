@@ -1,5 +1,7 @@
 package models
 
+import "time"
+
 type SLANotificationConditionType string
 
 const (
@@ -89,6 +91,22 @@ type SLATag struct {
 	BaseEntity
 	Tag       *EntityRef          `json:"tag"`
 	Condition *SLAConditionOption `json:"conditionoption,omitempty" db:"conditionoption"`
+}
+
+// SLATicket is one SLA target on a ticket and where the ticket stands against
+// it.
+type SLATicket struct {
+	BaseEntity
+	SLA    *EntityRef `json:"sla,omitempty"`
+	Ticket *EntityRef `json:"ticket,omitempty"`
+	// Type is the target the row measures, such as first response or
+	// resolution time.
+	Type         *string    `json:"type,omitempty"`
+	BreachedAt   *time.Time `json:"breachedAt,omitempty"`
+	MetAt        *time.Time `json:"metAt,omitempty"`
+	WarnedAt     *time.Time `json:"warnedAt,omitempty"`
+	OverriddenAt *time.Time `json:"overriddenAt,omitempty"`
+	NoResponse   *bool      `json:"noResponse,omitempty"`
 }
 
 // SLAsResponse represents the response for a list of slas

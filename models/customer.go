@@ -28,7 +28,7 @@ type Customer struct {
 	AddMethod             *string     `json:"addMethod,omitempty"`
 	NumVisibleTickets     *int        `json:"numVisibleTickets,omitempty"`
 	Company               *EntityRef  `json:"company,omitempty"`
-	PMPerson              *EntityRef  `json:"pmperson,omitempty"`
+	ProjectsPerson        *EntityRef  `json:"pmperson,omitempty"`
 	SendWelcomeEmail      *bool       `json:"sendWelcomeEmail,omitempty"`
 	// Standing is "new", "good" or "bad".
 	Standing *string `json:"standing,omitempty"`

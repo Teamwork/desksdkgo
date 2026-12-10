@@ -9,7 +9,6 @@ type Phone struct {
 	Extension   *string `json:"extension,omitempty"`
 }
 
-// Domain represents a domain associated with a company
 // Address is a company's postal address.
 type Address struct {
 	BaseEntity
@@ -28,6 +27,7 @@ type SocialLink struct {
 	Handle *string `json:"handle,omitempty"`
 }
 
+// Domain represents a domain associated with a company
 type Domain struct {
 	BaseEntity
 	Name            *string `json:"name,omitempty"`
@@ -57,7 +57,7 @@ type Company struct {
 	Phones             []EntityRef `json:"phones,omitempty"`
 	SocialLinks        []EntityRef `json:"sociallinks,omitempty"`
 	Customers          []EntityRef `json:"customers,omitempty"`
-	PMCompany          *EntityRef  `json:"pmcompany,omitempty"`
+	ProjectsCompany    *EntityRef  `json:"pmcompany,omitempty"`
 }
 
 // CompaniesResponse represents the response for a list of companies

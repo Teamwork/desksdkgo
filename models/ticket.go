@@ -3,6 +3,14 @@ package models
 import "time"
 
 // Ticket related types
+// Ticket is a Desk ticket as the ticket endpoints return it.
+//
+// Build an update body with only the fields to change. A ticket decoded from a
+// response and sent back to Tickets.Update carries every attribute as it was
+// read, and the update applies them: customfields replaces the ticket's custom
+// field values, and followers adds each listed user who is no longer
+// following. A change made by someone else between the read and the update is
+// undone.
 type Ticket struct {
 	BaseEntity
 	Activities            []EntityRef `json:"activities,omitempty"`
@@ -38,10 +46,10 @@ type Ticket struct {
 	Type                  *EntityRef  `json:"type,omitempty"`
 
 	// The attributes below are returned by the ticket endpoints alongside the
-	// ones above. Relationships name the related record by ID and type; the
+	// ones above. An EntityRef names the related record by ID and type; the
 	// record itself is sideloaded under included when the request names it.
 	ArchivedAt               *time.Time  `json:"archivedAt,omitempty"`
-	BusinessHours            *EntityRef  `json:"businesshours,omitempty"`
+	BusinessHour             *EntityRef  `json:"businesshours,omitempty"`
 	Children                 []EntityRef `json:"children,omitempty"`
 	Company                  *EntityRef  `json:"company,omitempty"`
 	CompanyCustomers         []EntityRef `json:"companycustomers,omitempty"`

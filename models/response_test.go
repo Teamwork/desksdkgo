@@ -13,10 +13,10 @@ import (
 // caller that asked for files read the empty answer as "no files".
 func TestIncludedDataKeepsEverySideloadSection(t *testing.T) {
 	sections := []string{
-		"addresses", "companies", "contacts", "customers", "customfields", "domains", "files",
-		"happinessratings", "helpdoctemplates", "inboxaliases", "inboxcnames", "inboxemailrefs",
-		"inboxes", "messages", "phones", "pinnednotes", "slas", "sociallinks", "tags",
-		"ticketactivities", "ticketpriorities", "ticketsources", "ticketstatuses", "tickettypes",
+		"addresses", "businesshours", "companies", "contacts", "customers", "customfields", "domains", "files",
+		"happinessratingoptions", "happinessratings", "helpdoctemplates", "inboxaliases", "inboxcnames", "inboxemailrefs",
+		"inboxes", "messages", "phones", "pinnednotes", "slas", "slatickets", "sociallinks", "tags",
+		"ticketactivities", "ticketpriorities", "ticketreviews", "tickets", "ticketsources", "ticketstatuses", "tickettypes",
 		"timelogs", "users",
 	}
 	for _, section := range sections {
@@ -43,27 +43,44 @@ func TestTicketDecodesTheAttributesTheAPIReturns(t *testing.T) {
 	body := `{"id":123,"subject":"Printer on fire","company":{"id":777,"type":"companies"},` +
 		`"customfields":[{"id":1,"type":"customfieldvalues"}],"followers":[{"id":12345,"type":"users"}],` +
 		`"sla":{"id":5,"type":"slas"},"slaBreachedAt":"2026-08-03T14:30:00Z","summary":"Paper jam",` +
-		`"similarity_score":0.5,"inaccessibleChildTickets":true,"deletedAt":"2026-08-04T09:00:00Z"}`
+		`"similarity_score":0.5,"inaccessibleChildTickets":true,"businesshours":{"id":9,"type":"businesshours"},"deletedAt":"2026-08-04T09:00:00Z"}`
 
 	var ticket Ticket
 	if err := json.Unmarshal([]byte(body), &ticket); err != nil {
 		t.Fatal(err)
 	}
-	switch {
-	case ticket.Company == nil || ticket.Company.ID != 777:
+	if ticket.Company == nil || ticket.Company.ID != 777 {
 		t.Errorf("company: %+v", ticket.Company)
-	case len(ticket.CustomFields) != 1, len(ticket.Followers) != 1:
-		t.Errorf("customfields %+v, followers %+v", ticket.CustomFields, ticket.Followers)
-	case ticket.SLA == nil || ticket.SLABreachedAt == nil:
-		t.Errorf("sla %+v, slaBreachedAt %v", ticket.SLA, ticket.SLABreachedAt)
-	case ticket.Summary == nil || *ticket.Summary != "Paper jam":
+	}
+	if len(ticket.CustomFields) != 1 {
+		t.Errorf("customfields: %+v", ticket.CustomFields)
+	}
+	if len(ticket.Followers) != 1 {
+		t.Errorf("followers: %+v", ticket.Followers)
+	}
+	if ticket.SLA == nil || ticket.SLA.ID != 5 {
+		t.Errorf("sla: %+v", ticket.SLA)
+	}
+	if ticket.SLABreachedAt == nil {
+		t.Error("slaBreachedAt was dropped")
+	}
+	if ticket.Summary == nil || *ticket.Summary != "Paper jam" {
 		t.Errorf("summary: %v", ticket.Summary)
-	case ticket.SimilarityScore == nil || ticket.InaccessibleChildTickets == nil:
-		t.Errorf("similarity_score %v, inaccessibleChildTickets %v", ticket.SimilarityScore, ticket.InaccessibleChildTickets)
-	case ticket.DeletedAt == nil:
+	}
+	if ticket.SimilarityScore == nil || *ticket.SimilarityScore != 0.5 {
+		t.Errorf("similarity_score: %v", ticket.SimilarityScore)
+	}
+	if ticket.InaccessibleChildTickets == nil || !*ticket.InaccessibleChildTickets {
+		t.Errorf("inaccessibleChildTickets: %v", ticket.InaccessibleChildTickets)
+	}
+	if ticket.BusinessHour == nil || ticket.BusinessHour.ID != 9 {
+		t.Errorf("businesshours: %+v", ticket.BusinessHour)
+	}
+	if ticket.DeletedAt == nil {
 		t.Error("deletedAt was dropped")
 	}
 }
+
 
 // TestFileLeavesOutStorageCredentials pins that the file model never carries
 // the signed key the API mints for downloading a file, nor its storage path.
