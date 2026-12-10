@@ -32,6 +32,10 @@ type HTTPError struct {
 	URL    string
 	// Body is the response body as received, unmodified.
 	Body []byte
+	// Header is the response header. A 429 carries the rate limit here, as
+	// X-Rate-Limit-Limit, X-Rate-Limit-Remaining and X-Rate-Limit-Reset (the
+	// window in seconds). Error() does not repeat it.
+	Header http.Header
 }
 
 // Error reports the status and, when there is one, the response body. The
@@ -59,7 +63,7 @@ func newHTTPError(req *http.Request, resp *http.Response) *HTTPError {
 // httpErrorWithBody builds an HTTPError from a response whose body the caller
 // has already read.
 func httpErrorWithBody(req *http.Request, resp *http.Response, body []byte) *HTTPError {
-	err := &HTTPError{StatusCode: resp.StatusCode, Body: body}
+	err := &HTTPError{StatusCode: resp.StatusCode, Body: body, Header: resp.Header}
 	if req != nil {
 		err.Method = req.Method
 		if req.URL != nil {
