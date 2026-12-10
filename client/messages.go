@@ -82,7 +82,7 @@ func (s *MessageService) CreateForTicket(ctx context.Context, ticketID int, mess
 			return nil, err
 		}
 
-		return nil, fmt.Errorf("unexpected status code: %d, body: %s", resp.StatusCode, string(b))
+		return nil, httpErrorWithBody(req, resp, b)
 	}
 
 	var createdMessage models.MessageResponse

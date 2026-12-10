@@ -60,7 +60,7 @@ func (s *TicketService) Search(ctx context.Context, filter *models.SearchTickets
 	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+		return nil, newHTTPError(req, resp)
 	}
 
 	var resources models.TicketsResponse
@@ -140,5 +140,5 @@ func (s *TicketService) taskLink(ctx context.Context, method string, ticketID, t
 		slog.String("url", req.URL.String()),
 		slog.String("response_body", string(b)),
 	)
-	return fmt.Errorf("unexpected status code: %d, body: %s", resp.StatusCode, string(b))
+	return httpErrorWithBody(req, resp, b)
 }
