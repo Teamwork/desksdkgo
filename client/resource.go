@@ -70,7 +70,7 @@ func (s *Service[T, L]) Get(ctx context.Context, id int, params url.Values) (*T,
 			slog.String("url", req.URL.String()),
 			slog.String("response_body", string(body)),
 		)
-		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+		return nil, httpErrorWithBody(req, resp, body)
 	}
 
 	var resource T
@@ -110,7 +110,7 @@ func (s *Service[T, L]) List(ctx context.Context, params url.Values) (*L, error)
 			slog.String("url", req.URL.String()),
 			slog.String("response_body", string(body)),
 		)
-		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+		return nil, httpErrorWithBody(req, resp, body)
 	}
 
 	var resources L
@@ -166,7 +166,7 @@ func (s *Service[T, L]) Create(ctx context.Context, resource *T) (*T, error) {
 			slog.String("url", req.URL.String()),
 			slog.String("response_body", string(b)),
 		)
-		return nil, fmt.Errorf("unexpected status code: %d, body: %s", resp.StatusCode, string(b))
+		return nil, httpErrorWithBody(req, resp, b)
 	}
 
 	var createdResource T
@@ -222,7 +222,7 @@ func (s *Service[T, L]) Update(ctx context.Context, id int, resource *T) (*T, er
 		// The body carries which field the API rejected and why, the same as
 		// Create reports. Without it a validation failure reaches the caller as a
 		// bare status with nothing to act on.
-		return nil, fmt.Errorf("unexpected status code: %d, body: %s", resp.StatusCode, string(body))
+		return nil, httpErrorWithBody(req, resp, body)
 	}
 
 	var updatedResource T

@@ -177,7 +177,7 @@ All methods:
 - Log errors via `s.logError(msg, attrs...)` before returning.
 - Read and close `resp.Body` with `defer resp.Body.Close()`.
 - Decode with `json.NewDecoder(resp.Body).Decode(&resource)`.
-- On unexpected status: read the body, log it, return `fmt.Errorf("unexpected status code: %d", resp.StatusCode)`.
+- On unexpected status: read the body, log it, return `httpErrorWithBody(req, resp, body)` (or `newHTTPError(req, resp)` when nothing has read the body yet). Never a bare `fmt.Errorf`: `*HTTPError` is how a caller reads the status with `errors.As`, and its body is where the API says what it rejected.
 
 ---
 
@@ -289,7 +289,7 @@ func (s *MessageService) CreateForTicket(ctx context.Context, ticketID int, mess
         if err != nil {
             return nil, err
         }
-        return nil, fmt.Errorf("unexpected status code: %d, body: %s", resp.StatusCode, string(b))
+        return nil, httpErrorWithBody(req, resp, b)
     }
 
     var result models.MessageResponse
@@ -480,15 +480,17 @@ The chain is applied in **reverse append order**: `middleware[last]` runs first.
 
 - Return `(*T, error)` — never panic in library code.
 - Validate inputs at method entry; return `fmt.Errorf("fieldName is required")` or `fmt.Errorf("fieldName must be > 0")`.
-- On unexpected HTTP status: read body, include status code and body in the error string.
+- On unexpected HTTP status: return `*HTTPError` (`client/errors.go`), which carries the status, the request method and URL, and the response body. Its message is `unexpected status code: <status>[, body: <body>]`, the format this package used before the type existed.
 - Use `s.logError(msg, slog.Attr...)` to log before returning, only when a `logger` is configured.
-- Use `fmt.Errorf(...)` — no custom error types, no `errors.New` with sentinel errors.
+- Use `fmt.Errorf(...)` for everything else — input validation, wrapping — and no sentinel errors.
 
-Error message formats:
+Error constructors:
 ```go
-fmt.Errorf("unexpected status code: %d", resp.StatusCode)                     // when no body read
-fmt.Errorf("unexpected status code: %d, body: %s", resp.StatusCode, body)    // when body is read
+newHTTPError(req, resp)              // reads the rest of resp.Body itself
+httpErrorWithBody(req, resp, body)   // when the body was already read (to log it, say)
 ```
+
+Callers read the status with `errors.As(err, &httpErr)`, never by parsing the message.
 
 ---
 

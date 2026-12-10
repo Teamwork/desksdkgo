@@ -161,7 +161,7 @@ func (s *HelpDocArticleService) Search(ctx context.Context, filter *models.Searc
 	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+		return nil, newHTTPError(req, resp)
 	}
 
 	var resources models.HelpDocArticlesResponse
